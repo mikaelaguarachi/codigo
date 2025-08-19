@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-LUZ</title>
+       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* General Styles */
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #F0F4F8; /* Light gray-blue background */
+            color: #1A2C3C; /* Dark blue-gray for main text */
+            margin: 0;
+            padding-top: 0; /* Ensures carousel is at the top */
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 0.75rem; /* Increased margin for better spacing */
+            color: #1A2C3C; /* Consistent dark color for headings */
+        }
+
+        h1 { font-size: 2.8rem; } /* Slightly larger */
+        h2 { font-size: 2.2rem; }
+        h3 { font-size: 1.8rem; }
+        h4 { font-size: 1.5rem; }
+
+        p {
+            line-height: 1.7; /* Improved line spacing for readability */
+            margin-bottom: 1rem;
+            color: #494E6B; /* Softer text color for paragraphs */
+        }
+
+        /* Navbar */
+        .navbar.fixed-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+        }
+
+        .navbar {
+            background-color: #1A2C3C !important; /* Primary dark blue-gray */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); /* Stronger, softer shadow */
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+        }
+
+        /* Logo Eco-LUZ */
+        .navbar-brand.logo { /* Combined classes for specificity */
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem; /* Slightly smaller for better balance */
+            font-weight: 700;
+            color: #FFFFFF !important;
+            letter-spacing: 0.03em;
+            padding: 0.5rem 1.5rem; /* Adjust padding */
+            margin-right: 1.5rem;
+            border-right: none; /* Removed border */
+            display: flex; /* Flex to center text */
+            align-items: center;
+        }
+
+        /* Navigation Links */
+        .nav-link {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.05rem; /* Slightly larger */
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.7); /* Softer white */
+            padding: 0.8rem 1rem; /* Adjust padding for links */
+            transition: color 0.3s ease-in-out, border-bottom 0.3s ease-in-out;
+        }
+
+        .nav-link:hover {
+            color: #FFFFFF;
+            border-bottom: 2px solid #5B84B1; /* Accent color on hover */
+            padding-bottom: calc(0.8rem - 2px);
+        }
+
+        .nav-link.active {
+            color: #FFFFFF;
+            font-weight: 600;
+            border-bottom: 3px solid #fffcfc; /* Vibrant accent for active link */
+            padding-bottom: calc(0.8rem - 3px);
+        }
+
+        .navbar-nav .nav-item:last-child {
+            border-right: none; /* Removed border */
+            padding-right: 0;
+            margin-right: 0;
+        }
+
+        /* Search Icon */
+        .search-form {
+            display: flex;
+            align-items: center;
+            margin-left: 1rem; /* Space from navigation links */
+        }
+
+        .search-icon {
+            color: #FFFFFF; /* White icon */
+            margin-left: 0.5rem;
+            cursor: pointer;
+            font-size: 1.2rem; /* Slightly larger icon */
+            transition: color 0.2s ease-in-out;
+        }
+
+        .search-icon:hover {
+            color: #5B84B1; /* Accent color on hover */
+        }
+
+        /* Dropdown 'Donde Estamos' */
+        .dropdown .btn-secondary {
+            background-color: #5B84B1; /* Accent color for button */
+            border-color: #5B84B1;
+            color: #FFFFFF;
+            font-weight: 600;
+            margin-left: 1.5rem; /* Space it from search icon */
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown .btn-secondary:hover {
+            background-color: #D62828; /* Vibrant accent on hover */
+            border-color: #090909;
+        }
+
+        .dropdown-menu {
+            background-color: #1A2C3C; /* Dark background for dropdown */
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .dropdown-item {
+            color: rgba(255, 255, 255, 0.8);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .dropdown-item:hover, .dropdown-item:active {
+            background-color: #5B84B1; /* Accent hover for dropdown items */
+            color: #FFFFFF;
+        }
+
+        /* Responsive Navbar */
+        @media (max-width: 991.98px) {
+            .navbar-brand.logo {
+                font-size: 2rem; /* Adjust logo size on smaller screens */
+                margin-right: 0;
+                padding-right: 0;
+                padding-left: 0.5rem;
+                justify-content: flex-start;
+                border-right: none;
+            }
+            .navbar .container {
+                justify-content: space-between; /* Space out logo and toggler */
+            }
+            .navbar-collapse {
+                background-color: #1A2C3C; /* Ensure collapse menu has background */
+                margin-top: 0.5rem;
+                padding-bottom: 1rem;
+                padding-left: 1rem;
+            }
+            .navbar-nav .nav-item {
+                padding: 0.5rem 0;
+            }
+            .nav-link {
+                padding: 0.5rem 1rem;
+            }
+            .nav-link.active {
+                border-bottom: none; /* Remove border for active link in collapsed menu */
+        color: wheat; /* Highlight active link with accent color */
+            }
+            .search-form {
+                width: 100%;
+                padding: 0.5rem 1rem;
+                justify-content: flex-start; /* Align search to the left */
+                margin-left: 0;
+            }
+            .search-icon {
+                margin-left: 0;
+                margin-right: 0.5rem;
+            }
+            .dropdown .btn-secondary {
+                margin-left: 1rem; /* Adjust margin for dropdown on mobile */
+            }
+        }
+
+        /* Carousel */
+        .carousel-inner {
+            width: 100%;
+            height: 70vh; /* Responsive height for carousel */
+            max-height: 600px; /* Max height to prevent overly large images */
+            overflow: hidden;
+            border-bottom-left-radius: 1rem; /* Rounded corners for the carousel */
+            border-bottom-right-radius: 1rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* Stronger shadow */
+        }
+        .carousel-item,
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures images cover the area */
+        }
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background for controls */
+            border-radius: 50%;
+            padding: 1.2rem;
+        }
+
+        /* Content Sections */
+        .content {
+            padding-top: 4rem; /* More space from carousel */
+            padding-bottom: 4rem;
+            max-width: 1000px; /* Wider content area */
+        }
+
+        .content-section {
+            padding: 3rem 2rem;
+            background-color: #FFFFFF; /* White background for content */
+            border-radius: 1rem;
+            box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15); /* Softer, larger shadow */
+            margin-bottom: 3rem;
+            max-width: 960px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Blog Header Section (used for gallery now) */
+        .blog-header-section {
+            background-color: #FFFFFF;
+            text-align: center;
+            padding: 3rem 2rem; /* Adjusted padding */
+            margin-bottom: 3rem;
+            border-radius: 1rem;
+            box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15);
+            max-width: 1000px; /* Wider gallery section */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .blog-header-section h1 {
+            color: #1A2C3C;
+        }
+        .blog-header-section h2 {
+            color: #5B84B1; /* Using the new accent color for subtitle */
+        }
+
+        /* Gallery */
+        .galery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            height: 25rem; /* Keep existing height */
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow: hidden; /* Ensure images don't overflow */
+        }
+        .galery > div {
+            flex: 1;
+            min-width: 150px; /* Minimum width for images in gallery */
+            border-radius: 0.75rem;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            transition: all 0.6s cubic-bezier(.25, .4, .45, 1.4); /* Smoother transition */
+            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15); /* Stronger shadow */
+            cursor: pointer; /* Indicate interactivity */
+        }
+        .galery > div:hover {
+            flex: 5;
+            box-shadow: 0 0 2rem rgba(0, 0, 0, 0.4); /* More pronounced hover shadow */
+        }
+
+        /* "Leer Más" Button */
+        .leer-mas {
+            display: inline-block;
+            background-color: #D62828; /* Vibrant accent for button */
+            color: #FFFFFF !important;
+            padding: 0.8rem 2rem; /* Larger padding for a more prominent button */
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease-in-out, transform 0.2s ease-out; /* Add transform for subtle animation */
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .leer-mas:hover {
+            background-color: #1A2C3C; /* Dark primary color on hover */
+            transform: translateY(-2px); /* Slight lift on hover */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1A2C3C; /* Primary dark blue-gray */
+            color: #FFFFFF;
+            text-align: center;
+            padding: 1.5rem 1rem; /* More vertical padding */
+            margin-top: 3rem; /* More space from content */
+        }
+
+        .social-links {
+            margin-bottom: 1rem; /* Space between icons and copyright */
+        }
+
+        .social-links a {
+            color: #5B84B1; /* Accent color for social icons */
+            text-decoration: none;
+            font-size: 2.2rem; /* Larger icons */
+            margin: 0 0.8rem;
+            transition: color 0.2s ease-in-out, transform 0.2s ease-out;
+        }
+
+        .social-links a:hover {
+            color: #FFFFFF;
+            transform: translateY(-3px); /* Subtle lift on hover */
+        }
+
+        .derechos {
+            font-size: 0.9rem; /* Slightly smaller for copyright */
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0; /* Remove default paragraph margin */
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand logo" href="#">Eco-LUZ</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="historia.html">Historia</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="marcas.html">Marcas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="productos.html">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sobrenosotros.html">Sobre nosotros</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <form class="d-flex search-form" role="search" onsubmit="event.preventDefault(); performSearch();">
+                        <i class="fas fa-search search-icon" onclick="performSearch()"></i>
+                    </form>
+                    <div class="dropdown">
+                        <a class="btn btn-secondary dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Donde Estamos
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Marca 1</a></li>
+                            <li><a class="dropdown-item" href="#">Marca 2</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div id="miCarrusel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="imagenes/image.png" class="d-block w-100" alt="Panel solar en el atardecer" />
+                </div>
+                <div class="carousel-item">
+                    <img src="imagenes/image2.png" class="d-block w-100" alt="Casa con paneles solares" />
+                </div>
+                <div class="carousel-item">
+                    <img src="imagenes/image3.png" class="d-block w-100" alt="Campo de paneles solares" />
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#miCarrusel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#miCarrusel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+
+        <section class="content container">
+            <div class="row justify-content-center mb-5"> <div class="col-12 col-md-10 text-center"> <h2 class="display-5 fw-bold mb-3" style="color: #D62828;">¿Por qué elegir Eco-LUZ?</h2> <p class="lead text-muted">La energía solar que ilumina tu futuro en Oruro.</p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10">
+                    <p class="text-justify fs-5">
+                        En el corazón de Oruro, emerge **Eco-LUZ**, una empresa *start-up* dedicada a la energía solar que está redefiniendo el acceso a soluciones sostenibles. Eco-LUZ se destaca por su **excelente servicio al cliente**, brindando una experiencia integral que va más allá de la simple instalación de paneles solares.
+                    </p>
+                    <p class="text-justify fs-5 mb-0">
+                        Desde la primera consulta, el equipo de Eco-LUZ se compromete a ofrecer un **asesoramiento personalizado**, evaluando las necesidades energéticas de cada hogar o negocio en Oruro para diseñar e implementar la solución fotovoltaica más eficiente y rentable. Su servicio no termina con la puesta en marcha del sistema; Eco-LUZ garantiza un **acompañamiento continuo** y un **soporte técnico excepcional**, asegurando el rendimiento óptimo y la durabilidad de sus instalaciones. Con **Eco-LUZ**, los orureños no solo invierten en energía limpia, sino en un futuro más brillante y sostenible con la tranquilidad de contar con un aliado confiable.
+                    </p>
+                    <div class="text-center mt-4"> <a href="#" class="leer-mas">Descubre Más</a> </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="blog-header-section container">
+            <h2 class="mb-4">Nuestros Proyectos e Instalaciones</h2> <div class="galery">
+                <div style="background-image:url(imagenes/image.png);" role="img" aria-label="Proyecto de instalación solar 1"></div>
+                <div style="background-image:url(imagenes/image2.png);" role="img" aria-label="Proyecto de instalación solar 2"></div>
+                <div style="background-image:url(imagenes/image3.png);" role="img" aria-label="Proyecto de instalación solar 3"></div>
+                <div style="background-image:url(imagenes/image4.png);" role="img" aria-label="Proyecto de instalación solar 4"></div>
+                <div style="background-image:url(imagenes/image5.png);" role="img" aria-label="Proyecto de instalación solar 5"></div>
+            </div>
+            <a href="#" class="leer-mas">Ver Galería Completa</a> </section>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://wa.me/TUNUMERO" target="_blank" class="social-icon whatsapp" aria-label="Contacto por WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.instagram.com/TUUSUARIO/" target="_blank" class="social-icon instagram" aria-label="Visítanos en Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/TUUSUARIO/" target="_blank" class="social-icon facebook" aria-label="Visítanos en Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+        </div>
+        <p class="derechos">&copy; 2025 Eco-LUZ. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+    <script>
+        function performSearch() {
+            // In a real application, you'd add search logic here.
+            // For now, it redirects to a placeholder page.
+            window.location.href = "buscador.html";
+        }
+    </script>
+</body>
+</html>
